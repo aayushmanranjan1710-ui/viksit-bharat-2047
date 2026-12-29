@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viksit Bharat 2047</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#070909;color:white;font:16px Arial,Helvetica,sans-serif}
+button,a,input,select,textarea{font:inherit;color:inherit}
+a,button,select{cursor:pointer;text-decoration:none}
+button{background:none;border:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #ffad68;outline-offset:4px}
+header,.brand,nav,.actions,.controls,.row,footer,.stats,.tools{display:flex;align-items:center;gap:12px}
+header{height:72px;background:#090b0bf5;justify-content:space-between;padding:0 6%;position:fixed;top:0;width:100%;z-index:20;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff13}
+.brand{font-weight:750;white-space:nowrap;min-width:0}
+.logo{border:1px solid #ef9a5655;padding:8px;border-radius:6px;color:#ffad68;font-size:13px;letter-spacing:1px}
+#brandText{display:block;transition:.35s;overflow:hidden;text-overflow:ellipsis}
+.leave{opacity:0;transform:translateY(-10px)}
+nav{gap:4px}
+nav a,nav button{padding:13px;font-size:14px;color:#d1d4d4;border-radius:9px;white-space:nowrap}
+nav a:hover,nav button:hover,.active,.chosen{background:#ff91351a;color:#ffae72}
+#lang{background:transparent;border:0;max-width:100px;font-size:14px}
+option{background:#15191a;color:white}
+#theme{font-size:19px;padding:8px;border:1px solid #ffffff20}
+#menu{display:none}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:110px 20px 90px;text-align:center}
+.scene,.shade,#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-3}
+.shade{z-index:-1;background:linear-gradient(#0002,#0005 35%,#0008 69%,#070909),radial-gradient(ellipse,transparent 18%,#0009)}
+#particles{z-index:-2}
+.scene *{transition:fill 1s,opacity 1s,stop-color 1s}
+.day #skyA{stop-color:#5da9eb}.day #skyB{stop-color:#d9efff}
+.day .grass{fill:#659443}.day .tree{fill:#337535}.day .tree2{fill:#598239}
+.day .stone{fill:#e7c39d}.day .roof{fill:#bd735c}.day .top{fill:#d8aa8d}
+.day .window{fill:#62777a}.day .light{opacity:0}.day .road{fill:#a6a7a3}
+.content{max-width:1100px;width:100%}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;color:#e5e4df;font-size:11px;letter-spacing:4px;font-weight:600}
+.eyebrow:before,.eyebrow:after{content:"";height:2px;width:38px;background:#f49447}
+.eyebrow:after{background:#39ad76}
+h1{font-size:clamp(36px,5.4vw,85px);margin:22px 0 14px;letter-spacing:.095em;font-weight:850;line-height:1.2;text-shadow:0 4px 30px #0008}
+h1 span{color:#ffac63;display:block}
+.subtitle{font-size:clamp(10px,1.2vw,16px);letter-spacing:.27em;color:#e0e0e0;text-transform:uppercase;line-height:1.8;font-weight:600;margin:0}
+.timer{display:flex;align-items:flex-start;justify-content:center;margin:39px auto 34px;gap:clamp(4px,1.6vw,25px);direction:ltr}
+.timer b,.timer i{font:800 clamp(34px,6.3vw,94px)/1 "Courier New",monospace;letter-spacing:-.055em;text-shadow:0 3px 24px #0009}
+.timer i{color:#ffffff65;font-weight:500;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.timer small{display:block;font-size:clamp(8px,1vw,13px);letter-spacing:.23em;color:#d8ddda;margin-top:12px}
+html:not([lang=en]) :is(.subtitle,h1,.eyebrow,.timer small){letter-spacing:normal}
+.primary,.secondary,.tools button,.heart{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;padding:17px 30px;font-size:15px;font-weight:650;transition:.25s}
+.primary{background:linear-gradient(115deg,#fa8c32,#dc5319);border:1px solid #ffbd8070;box-shadow:0 6px 32px #ed651628;gap:22px}
+.primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px #ed651655}
+.actions{justify-content:center;margin-top:13px;flex-wrap:wrap}
+.secondary,.tools button,.heart{border:1px solid #ffffff45;padding:14px 23px;font-size:14px}
+.secondary:hover,.tools button:hover,.heart:hover{background:#ffffff17;border-color:white}
+.controls{position:absolute;bottom:28px;left:30px;border:1px solid #ffffff25;padding:10px 13px;border-radius:15px;background:#0005}
+.controls button{font-size:17px;width:30px;height:30px}
+.scroll{position:absolute;bottom:33px;right:6%;color:#bbb;font-size:10px;letter-spacing:3px}
+#namoArea{position:absolute;top:clamp(100px,14vh,155px);left:4.5%;text-align:left;direction:ltr}
+#popup,#reopen{background:linear-gradient(125deg,#17201ef5,#0d1115f5);border:1px solid #ffffff30;border-radius:16px;box-shadow:0 12px 35px #0006;overflow:hidden}
+#popup{width:225px;padding:12px 15px 12px 7px;display:flex;align-items:center;gap:10px}
+#popup:before{content:"";height:2px;position:absolute;inset:0 12px auto;background:linear-gradient(90deg,#ff9933,#fff,#138808)}
+#popup img{width:67px;height:85px;object-fit:cover}
+#popup strong{font-size:14px}#popup p{font-size:11px;margin:5px 0 9px;color:#b3bfba}
+#popup a{padding:8px 12px;font-size:11px}
+#dismiss,.close{font-size:20px;color:#ccc;position:absolute;right:6px;top:6px}
+#reopen img{width:42px;height:50px;object-fit:cover}
+section:not(.hero){padding:95px 8%;max-width:1500px;margin:auto;border-top:1px solid #ffffff12}
+.kicker,.card>b,footer a,footer button,h2 span{color:#ffa65c}
+.kicker,.card>b{font-size:11px;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+h2{font-size:clamp(32px,4.5vw,65px);letter-spacing:-.04em;margin:16px 0 22px;line-height:1.2}
+.desc{color:#aeb8b5;max-width:760px;font-size:18px;line-height:1.8}
+.grid,.timeline,#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:45px}
+.card,.dream{padding:28px 24px;border:1px solid #ffffff1f;border-radius:18px;background:linear-gradient(145deg,#151d1b,#0b0f0f);transition:.3s}
+.card:hover,.dream:hover{transform:translateY(-5px);border-color:#ff9c5066}
+.card h3{font-size:22px;margin:35px 0 12px}
+.card p,.timeline p,dialog p,.note{color:#a6b2ae;font-size:15px;line-height:1.7}
+.timeline,#cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.timeline article{border-top:2px solid #e78f48;padding-top:25px}
+.timeline article:nth-child(2){border-color:#eee}.timeline article:nth-child(3){border-color:#329963}
+.timeline b{font-size:38px}
+#dream,.intro,.note{text-align:center}
+#dream{background:radial-gradient(ellipse at bottom,#12362a66,transparent 70%)}
+#dream p,.intro p{margin:20px auto 32px}
+#digitalDreamWall{background:radial-gradient(ellipse at 0 35%,#ff812015,transparent 45%),radial-gradient(ellipse at 100% 60%,#15985a20,transparent 48%)}
+.stats{justify-content:center;margin:36px 0 46px;text-align:center;gap:0}
+.stats div{padding:0 4%;font-size:11px;letter-spacing:1px;color:#b4bfba;text-transform:uppercase}
+.stats div+div{border-left:1px solid #ffffff25}
+.stats b{display:block;font-size:32px;color:white;margin-bottom:6px}
+#total{color:#ffad65}#hearts{color:#63d398}
+.tools{flex-wrap:wrap;gap:8px}
+.tools button,.heart{padding:10px 14px;font-size:13px}
+.tools .chosen{border-color:#ffad6577}
+input,textarea,dialog select{border:1px solid #ffffff30;background:#080c0b;border-radius:12px;padding:13px;width:100%;min-width:0}
+#search{margin-inline-start:auto;border-radius:32px;width:180px;font-size:13px}
+.float{animation:drift 6s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-8px)}}
+.float:is(:hover,:focus-within){animation-play-state:paused}
+.dream{min-height:245px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border-top:2px solid var(--accent);box-shadow:0 15px 40px #0003}
+.row,footer{justify-content:space-between}
+.dream .row:first-child{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#9da9a6}
+.dream .row:first-child b{color:var(--accent)}
+.quote{padding:0;text-align:start;font-size:18px;line-height:1.6;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.quote:before{content:"“";color:var(--accent)}.quote:after{content:"”";color:var(--accent)}
+.dream .row:last-child{border-top:1px solid #ffffff15;padding-top:16px;font-size:13px}
+.person{overflow-wrap:anywhere}
+.person small{display:block;color:#9eaca6;margin-top:5px}
+.heart{white-space:nowrap}.heart[aria-pressed=true],.danger{color:#ff94a0;border-color:#fa768655}
+.addCard{min-height:220px;border:1px dashed #ffad6555;border-radius:20px;color:#ffad65;background:#ffa65c06}
+.addCard:hover{background:#ffa65c15}
+.note{font-size:12px;margin-top:35px}
+footer{padding:30px 8%;border-top:1px solid #ffffff15;color:#909a96;font-size:12px;flex-wrap:wrap}
+dialog{background:#101615;color:white;border:1px solid #ffffff25;border-radius:22px;padding:30px;width:min(490px,92%);max-height:90svh;overflow:auto}
+dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
+dialog h3{font-size:26px;margin:10px 0}
+label{display:block;font-size:13px;color:#cfd8d3;margin:15px 0 7px}
+textarea{height:130px;resize:vertical}
+#detailsText{font-size:21px;color:#e6ede9;overflow-wrap:anywhere;white-space:pre-wrap}
+#author{color:#ffad65;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#17251e;color:#d9f6e4;border:1px solid #5cc78e66;border-radius:15px;padding:15px 24px;z-index:40;text-align:center}
+#toast:empty{display:none}
+.paused *{animation-play-state:paused!important}
+@media(max-width:1200px){
+header{height:64px;padding:0 4%}.brand{font-size:14px}nav a{display:none}#menu{display:block;font-size:22px}
+nav.open{position:absolute;top:64px;left:0;right:0;background:#0b0f0f;padding:15px;flex-direction:column}
+nav.open a{display:block}.grid,#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:1fr}
+.hero{padding:195px 12px 90px}#namoArea{top:77px;left:3%}.eyebrow{letter-spacing:2px;font-size:10px}.subtitle{letter-spacing:.16em}
+}
+@media(max-width:650px){
+header{padding:0 3%;gap:4px}.brand{font-size:12px;gap:6px;flex:1}.logo{padding:6px;font-size:11px}#lang{max-width:70px;font-size:12px}
+h1{font-size:clamp(29px,8vw,38px);letter-spacing:.05em}.timer{gap:4px;margin:34px 0}.timer b,.timer i{font-size:clamp(23px,8vw,42px)}.timer small{font-size:8px;letter-spacing:0}
+.grid,#cards{grid-template-columns:1fr}.secondary{font-size:12px;padding:13px 16px}section:not(.hero){padding:70px 5%}.desc{font-size:16px}
+#popup{width:185px}#popup img{height:58px;width:47px}#popup p{display:none}#popup strong{display:block;margin-bottom:6px}
+.controls{left:12px;bottom:18px;padding:6px}.scroll{right:12px;bottom:34px;font-size:9px;letter-spacing:1px}
+#search{width:100%}.stats div{font-size:10px}.tools button{padding:9px 11px}
+}
+@media(max-height:740px) and (min-width:1201px){.hero{padding-top:180px}#namoArea{top:85px;left:2%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#home" aria-label="Viksit Bharat 2047"><span class="logo">VB</span><span id="brandText">Viksit Bharat 2047</span></a>
+<nav id="navigation">
+<a href="#home" class="active">Countdown</a><a href="#vision">The Vision</a><a href="#journey">Our Journey</a><a href="#dream">My Dream</a><a href="#digitalDreamWall">Dream Wall</a>
+<button id="theme" aria-label="Toggle day and night">☀️</button>
+<select id="lang" aria-label="Language"></select>
+</nav>
+<button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+<main>
+<section id="home" class="hero">
+<div id="namoArea"><aside id="popup">
+<button id="dismiss" aria-label="Dismiss app download">×</button>
+<img src="namo.png" alt="NaMo app">
+<div><strong>NaMo App</strong><p id="appText">Download the official app</p>
+<a class="primary" id="appLink" href="https://www.narendramodi.in/downloadapp" target="_blank" rel="noopener noreferrer">Download Now ↗</a></div></aside>
+<button hidden id="reopen" aria-label="Open NaMo app download"><img src="namo.png" alt="NaMo"></button></div>
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop id="skyA" stop-color="#0b142b"/><stop id="skyB" offset="1" stop-color="#354968"/></linearGradient>
+<pattern id="columns" width="20" height="160" patternUnits="userSpaceOnUse"><rect width="20" height="160" class="stone" fill="#776659"/><rect x="4" width="12" height="160" class="window" fill="#ffe6b0"/></pattern>
+<filter id="blur"><feGaussianBlur stdDeviation="16"/></filter></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<rect class="grass" y="135" width="1600" height="765" fill="#102c23"/>
+<path class="road" d="M0 230Q700 170 1600 240V290Q650 225 0 285Z M0 390L230 370 340 900H0ZM1600 390L1370 370 1260 900H1600Z" fill="#192737"/>
+<g id="forest"></g>
+<path d="M470 282V338Q800 429 1130 338V282Q800 381 470 282Z" fill="url(#columns)"/>
+<ellipse cx="800" cy="278" rx="330" ry="62" class="top" fill="#706e67"/>
+<ellipse cx="800" cy="268" rx="305" ry="51" class="stone" fill="#85847c"/>
+<ellipse cx="800" cy="264" rx="135" ry="27" fill="#394743"/>
+<path class="stone" d="M738 267Q800 197 862 267ZM793 204H807V232H793Z" fill="#777a74"/>
+<path class="stone" d="M270 367L800 501 1330 367V560L975 744H625L270 560Z" fill="#8b7967"/>
+<path d="M290 390L625 545V706L290 544ZM1310 390L975 545V706L1310 544Z" fill="url(#columns)"/>
+<path class="roof" d="M270 365L485 315H1115L1330 365 976 560H624Z" fill="#573a32" stroke="#9b715e" stroke-width="6"/>
+<path class="top" d="M298 366L492 327H1108L1302 366 969 540H631Z" fill="#625653"/>
+<path class="roof" d="M389 348L525 319H1075L1211 348 938 515H662Z" fill="#855447"/>
+<path class="top" d="M408 350L530 328H1070L1192 350 930 491H670Z" fill="#4b4746"/>
+<path class="grass" d="M590 429L800 382 1010 429 916 484H684Z" fill="#254131"/>
+<g class="light" fill="none" stroke="#ffb988"><path d="M389 352L662 508H938L1211 352" stroke-width="12"/><path d="M389 352L662 508H938L1211 352" filter="url(#blur)" stroke-width="25"/></g>
+<g id="courtyard"></g>
+<path class="roof" d="M660 487H940V514H660ZM680 380L800 354 920 380V415H680Z" fill="#654035"/>
+<path class="top" d="M680 380L800 352 920 380 800 399Z" fill="#a97155"/>
+<rect x="748" y="324" width="104" height="51" fill="url(#columns)"/>
+<path class="roof" d="M740 319H860V328H740ZM736 372H864V380H736Z" fill="#945b40"/>
+<path d="M784 317H816L810 302H790ZM787 302L783 282 790 269 800 274 810 269 817 282 813 302Z" fill="#d5ac62"/>
+<circle cx="800" cy="270" r="10" fill="#ebc779"/><circle cx="789" cy="273" r="7" fill="#bd954c"/><circle cx="811" cy="273" r="7" fill="#bd954c"/>
+<rect x="625" y="554" width="350" height="184" class="stone" fill="#897868"/>
+<path class="roof" d="M650 560H680V734H650ZM920 560H950V734H920Z" fill="#58382f"/>
+<rect x="690" y="594" width="220" height="91" fill="url(#columns)"/>
+<rect x="748" y="585" width="104" height="127" class="stone" fill="#9d8563"/>
+<rect x="760" y="599" width="80" height="110" fill="#222924" stroke="#c9a66d" stroke-width="6"/>
+<circle cx="800" cy="647" r="15" fill="none" stroke="#e4bc63" stroke-width="4"/>
+<path class="roof" d="M728 694H872L900 738H700Z" fill="#643f33"/>
+<path d="M695 738H905L945 793H655Z" class="stone" fill="#998370"/>
+<path stroke="#d3b697" stroke-width="2" d="M690 746H910M682 756H918M674 766H926M667 776H933"/>
+<path class="road" d="M655 793H945L1220 900H380Z" fill="#3a464b"/>
+<g id="foreground"></g>
+</svg>
+<div class="haze"></div><canvas id="particles"></canvas><div class="shade"></div>
+<div class="content">
+<div class="eyebrow" id="century">100 YEARS OF INDEPENDENCE</div>
+<h1><b id="title">VIKSIT BHARAT</b><span>2047</span></h1>
+<p class="subtitle"><span id="tagline">Modi Ji’s Dream</span> · <span id="date">15 August 2047</span></p>
+<div class="timer" role="timer">
+<div><b>00</b><small>YEARS</small></div><i>:</i><div><b>000</b><small>DAYS</small></div><i>:</i><div><b>00</b><small>HOURS</small></div><i>:</i><div><b>00</b><small>MIN</small></div><i>:</i><div><b>00</b><small>SEC</small></div>
+</div>
+<a href="#vision" class="primary"><b id="explore">Explore the Vision</b><span>→</span></a>
+<div class="actions"><a class="secondary" href="#journey" id="journeyButton">India’s Journey</a><button class="secondary" id="dreamButton" data-add>My India in 2047</button></div>
+</div>
+<div class="controls"><button id="pause" aria-label="Pause motion">Ⅱ</button><button id="full" aria-label="Toggle fullscreen">⛶</button></div>
+<a class="scroll" href="#vision">SCROLL TO EXPLORE　↓</a>
+</section>
+<section id="vision">
+<div class="kicker">01 / THE VISION</div>
+<h2 id="visionHeading">A dream of a developed India.</h2>
+<p class="desc" id="description">Prime Minister Narendra Modi’s vision for Viksit Bharat is to make India a developed nation by the centenary of its independence in 2047. The ambition brings together economic growth, social progress, environmental sustainability and good governance.</p>
+<div class="grid">
+<article class="card"><b>01 / ECONOMY</b><h3>A prosperous India</h3><p>Expand opportunities across regions through entrepreneurship, innovation and meaningful employment.</p></article>
+<article class="card"><b>02 / PEOPLE</b><h3>Empowered citizens</h3><p>Make quality education, healthcare and practical skills accessible to more people.</p></article>
+<article class="card"><b>03 / PLANET</b><h3>A greener future</h3><p>Build cleaner cities, protect water resources and expand renewable energy.</p></article>
+<article class="card"><b>04 / GOVERNANCE</b><h3>Better public services</h3><p>Design public services that are transparent, easy to understand and accessible to everyone.</p></article>
+</div>
+</section>
+<section id="journey">
+<div class="kicker">02 / OUR JOURNEY</div>
+<h2 id="journeyHeading">From independence to 2047.</h2>
+<div class="timeline">
+<article><b>1947</b><h3>An independent India</h3><p>On 15 August, India gained independence and began a new chapter in its history.</p></article>
+<article><b>2023</b><h3>Voice of Youth</h3><p>The Viksit Bharat @2047 initiative invited young people to contribute ideas for India's future.</p></article>
+<article><b>2047</b><h3>The centenary</h3><p>India will celebrate 100 years of independence, the milestone set for the developed India vision.</p></article>
+</div>
+</section>
+<section id="dream">
+<div class="kicker">03 / YOUR IMAGINATION</div>
+<h2 id="dreamHeading">What does your India look like?</h2>
+<p class="desc">Imagine your city, village or community in 2047. What is one change you would like to see?</p>
+<button class="primary" data-add><b id="writeText">Write My Dream</b> →</button>
+</section>
+<section id="digitalDreamWall">
+<div class="intro"><div class="kicker">04 / Voices of India</div>
+<h2>Digital <span>Dream Wall</span></h2>
+<p class="desc">What would change in your neighbourhood by 2047? Add a card to your wall.</p>
+<button class="primary" data-add>＋ Share Your Dream</button>
+<p class="note" id="privacy">Dreams and hearts stay in this browser. Only your own cards count towards dreams and states.</p></div>
+<div class="stats"><div><b id="total">0</b>Dreams added</div><div><b id="states">0</b>States &amp; UTs</div><div><b id="hearts">0</b>Hearts</div></div>
+<div class="tools" id="filters"><input type="search" id="search" placeholder="Search dreams…" aria-label="Search dreams"></div>
+<div id="cards"></div>
+<p class="note">Select a dream to read the full message. Example cards are fictional.</p>
+</section>
+</main>
+<footer><span>Viksit Bharat 2047 · Independent student concept</span>
+<a href="https://www.pmindia.gov.in/en/news_updates/pm-to-launch-viksit-bharat-2047-voice-of-youth-on-11th-december/">Official vision source ↗</a>
+<button id="download">Download website ↓</button></footer>
+<dialog id="dreamDialog" aria-labelledby="formTitle">
+<button class="close" aria-label="Close">×</button>
+<h3 id="formTitle">My India in 2047</h3>
+<p>Anyone using this browser profile can see these cards. Leave your name blank to stay anonymous.</p>
+<form id="dreamForm">
+<label for="name">Name (optional)</label><input id="name" maxlength="45" placeholder="Anonymous">
+<label for="state">State or union territory</label><select required id="state"><option value="">Select state or UT</option></select>
+<label for="category">Category</label><select id="category"></select>
+<label for="idea">Your dream</label><textarea id="idea" required maxlength="1000" placeholder="I dream of an India where…"></textarea>
+<div class="row"><small id="length">0 / 1000</small><button class="primary" id="save">Add to Dream Wall →</button></div>
+</form></dialog>
+<dialog id="details" aria-labelledby="topic"><button class="close" aria-label="Close">×</button>
+<h3 id="topic"></h3><p id="detailsText"></p><b id="author"></b><p id="created"></p>
+<div class="actions"><button id="support" class="heart">♡ Support</button><button id="edit" class="secondary">Edit</button><button class="secondary danger" id="remove">Delete</button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="question"><h3 id="question">Delete this dream?</h3><p>This removes the card and its reaction from your browser.</p><div class="actions"><button id="cancel" class="secondary">Cancel</button><button id="yes" class="secondary danger">Delete dream</button></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const original='<!doctype html>\n'+document.documentElement.outerHTML;
+function read(k,fallback=''){try{return localStorage.getItem(k)??fallback}catch{return fallback}}
+function save(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+let timer;
+function notify(message){
+ clearTimeout(timer);
+ $('toast').textContent=message;
+ timer=setTimeout(()=>$('toast').textContent='',3500);
+}
+function node(tag,cls,text){
+ const e=document.createElement(tag);
+ e.className=cls;
+ if(text!==undefined)e.textContent=text;
+ return e;
+}
+function tick(now=Date.now()){
+ let years=0;
+ const anniversary=y=>Date.UTC(2047-y,7,14,18,30);
+ while(years<100 && anniversary(years+1)>=now)years++;
+ const s=Math.max(0,Math.ceil((anniversary(years)-now)/1000));
+ const values=[years,Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
+ document.querySelectorAll('.timer b').forEach((b,i)=>b.textContent=String(values[i]).padStart(i===1?3:2,'0'));
+}
+tick();
+setInterval(tick,1000);
+const languages=[
+'en|English|Viksit Bharat|Modi Ji’s Dream|100 YEARS OF INDEPENDENCE|YEARS DAYS HOURS MIN SEC|Explore the Vision|India’s Journey|My India in 2047|Download Now|Download the official app',
+'hi|हिन्दी|विकसित भारत|मोदी जी का सपना|आजादी के 100 साल|वर्ष दिन घंटे मिनट सेकंड|संकल्प जानें|भारत की यात्रा|2047 में मेरा भारत|डाउनलोड करें|आधिकारिक ऐप डाउनलोड करें',
+'bn|বাংলা|বিকশিত ভারত|মোদিজির স্বপ্ন|স্বাধীনতার ১০০ বছর|বছর দিন ঘণ্টা মিনিট সেকেন্ড|লক্ষ্য জানুন|ভারতের যাত্রা|২০৪৭ সালে আমার ভারত|ডাউনলোড করুন|অফিসিয়াল অ্যাপ',
+'mr|मराठी|विकसित भारत|मोदीजींचे स्वप्न|स्वातंत्र्याची १०० वर्षे|वर्षे दिवस तास मिनिटे सेकंद|संकल्प जाणून घ्या|भारताचा प्रवास|२०४७ मधील माझा भारत|डाउनलोड करा|अधिकृत अ‍ॅप',
+'te|తెలుగు|వికసిత భారత్|మోదీ గారి కల|స్వాతంత్ర్యానికి 100 ఏళ్లు|ఏళ్లు రోజులు గంటలు నిమి సెకన్లు|లక్ష్యాన్ని తెలుసుకోండి|భారత ప్రయాణం|2047లో నా భారత్|డౌన్‌లోడ్|అధికారిక యాప్',
+'ta|தமிழ்|வளர்ந்த இந்தியா|மோடியின் கனவு|சுதந்திரத்தின் 100 ஆண்டுகள்|ஆண்டு நாள் மணி நிமிடம் நொடி|இலக்கை அறியுங்கள்|இந்தியாவின் பயணம்|2047ல் என் இந்தியா|பதிவிறக்கவும்|அதிகாரப்பூர்வ செயலி',
+'gu|ગુજરાતી|વિકસિત ભારત|મોદીજીનું સપનું|સ્વતંત્રતાના ૧૦૦ વર્ષ|વર્ષ દિવસ કલાક મિનિટ સેકન્ડ|સંકલ્પ જાણો|ભારતની યાત્રા|૨૦૪૭માં મારું ભારત|ડાઉનલોડ કરો|અધિકૃત એપ',
+'kn|ಕನ್ನಡ|ವಿಕಸಿತ ಭಾರತ|ಮೋದಿಜಿಯ ಕನಸು|ಸ್ವಾತಂತ್ರ್ಯದ 100 ವರ್ಷಗಳು|ವರ್ಷ ದಿನ ಗಂಟೆ ನಿಮಿಷ ಸೆಕೆಂಡ್|ಗುರಿಯನ್ನು ತಿಳಿಯಿರಿ|ಭಾರತದ ಪಯಣ|2047ರಲ್ಲಿ ನನ್ನ ಭಾರತ|ಡೌನ್‌ಲೋಡ್|ಅಧಿಕೃತ ಅಪ್ಲಿಕೇಶನ್',
+'ml|മലയാളം|വികസിത ഭാരതം|മോദിജിയുടെ സ്വപ്നം|സ്വാതന്ത്ര്യത്തിന്റെ 100 വർഷങ്ങൾ|വർഷം ദിവസം മണിക്കൂർ മിനിറ്റ് സെക്കൻഡ്|ലക്ഷ്യം അറിയുക|ഇന്ത്യയുടെ യാത്ര|2047ൽ എന്റെ ഇന്ത്യ|ഡൗൺലോഡ്|ഔദ്യോഗിക ആപ്പ്',
+'pa|ਪੰਜਾਬੀ|ਵਿਕਸਿਤ ਭਾਰਤ|ਮੋਦੀ ਜੀ ਦਾ ਸੁਪਨਾ|ਆਜ਼ਾਦੀ ਦੇ 100 ਸਾਲ|ਸਾਲ ਦਿਨ ਘੰਟੇ ਮਿੰਟ ਸਕਿੰਟ|ਟੀਚਾ ਜਾਣੋ|ਭਾਰਤ ਦੀ ਯਾਤਰਾ|2047 ਵਿੱਚ ਮੇਰਾ ਭਾਰਤ|ਡਾਊਨਲੋਡ ਕਰੋ|ਅਧਿਕਾਰਤ ਐਪ',
+'or|ଓଡ଼ିଆ|ବିକଶିତ ଭାରତ|ମୋଦୀଜୀଙ୍କ ସ୍ୱପ୍ନ|ସ୍ୱାଧୀନତାର ୧୦୦ ବର୍ଷ|ବର୍ଷ ଦିନ ଘଣ୍ଟା ମିନିଟ୍ ସେକେଣ୍ଡ|ଲକ୍ଷ୍ୟ ଜାଣନ୍ତୁ|ଭାରତର ଯାତ୍ରା|୨୦୪୭ରେ ମୋ ଭାରତ|ଡାଉନଲୋଡ୍|ଅଧିକୃତ ଆପ୍',
+'as|অসমীয়া|বিকশিত ভাৰত|মোদীজীৰ সপোন|স্বাধীনতাৰ ১০০ বছৰ|বছৰ দিন ঘণ্টা মিনিট ছেকেণ্ড|লক্ষ্য জানক|ভাৰতৰ যাত্ৰা|২০৪৭ত মোৰ ভাৰত|ডাউনলোড কৰক|অফিচিয়েল এপ',
+'ur|اردو|ترقی یافتہ بھارت|مودی جی کا خواب|آزادی کے 100 سال|سال دن گھنٹے منٹ سیکنڈ|منصوبہ جانیں|بھارت کا سفر|2047 میں میرا بھارت|ڈاؤن لوڈ کریں|آفیشل ایپ',
+'sa|संस्कृतम्|विकसितं भारतम्|मोदीमहोदयस्य स्वप्नम्|स्वतन्त्रतायाः शतवर्षाणि|वर्षाणि दिनानि होराः निमेषाः क्षणाः|सङ्कल्पं जानीत|भारतस्य यात्रा|२०४७ तमे वर्षे मम भारतम्|अवचिनुत|आधिकारिकम् अनुप्रयोगम्',
+'ne|नेपाली|विकसित भारत|मोदीजीको सपना|स्वतन्त्रताका १०० वर्ष|वर्ष दिन घण्टा मिनेट सेकेन्ड|लक्ष्य जान्नुहोस्|भारतको यात्रा|२०४७ मा मेरो भारत|डाउनलोड गर्नुहोस्|आधिकारिक एप',
+'mai|मैथिली|विकसित भारत|मोदीजीक सपना|स्वतंत्रताक १०० वर्ष|वर्ष दिन घंटा मिनट सेकेंड|संकल्प जानू|भारतक यात्रा|२०४७ मे हमर भारत|डाउनलोड करू|आधिकारिक ऐप'
+].map(s=>s.split('|'));
+for(const [code,label] of languages)$('lang').add(new Option(label,code));
+const hindi={visionHeading:'एक विकसित भारत का सपना।',description:'प्रधानमंत्री नरेंद्र मोदी का संकल्प है कि आजादी के 100 वर्ष पूरे होने तक भारत एक विकसित राष्ट्र बने।',journeyHeading:'आजादी से भविष्य तक।',dreamHeading:'आपका भारत कैसा होगा?',writeText:'अपना सपना लिखें'};
+const english=Object.fromEntries(Object.keys(hindi).map(k=>[k,$(k).textContent]));
+const links=document.querySelectorAll('nav a');
+function translate(code){
+ const t=languages.find(l=>l[0]===code)||languages[0];
+ $('lang').value=t[0];
+ document.documentElement.lang=t[0];
+ document.documentElement.dir=t[0]==='ur'?'rtl':'ltr';
+ $('title').textContent=t[0]==='en'?t[2].toUpperCase():t[2];
+ $('tagline').textContent=t[3];$('century').textContent=t[4];
+ document.querySelectorAll('.timer small').forEach((el,i)=>el.textContent=t[5].split(' ')[i]);
+ ['explore','journeyButton','dreamButton'].forEach((id,i)=>$(id).textContent=t[i+6]);
+ $('appLink').textContent=t[9]+' ↗';$('appText').textContent=t[10];
+ const labels=t[0]==='en'?['Countdown','The Vision','Our Journey','My Dream','Dream Wall']:[code==='hi'?'काउंटडाउन':'Countdown',t[6],t[7],t[8],code==='hi'?'सपनों की दीवार':'Dream Wall'];
+ links.forEach((a,i)=>a.textContent=labels[i]);
+ for(const [id,value] of Object.entries(code==='hi'?hindi:english))$(id).textContent=value;
+ $('date').textContent=new Intl.DateTimeFormat(t[0]+'-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date('2047-08-15T00:00:00+05:30'));
+}
+translate(read('vbLanguage','en'));
+$('lang').onchange=e=>{translate(e.target.value);save('vbLanguage',e.target.value)};
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let index=0;
+setInterval(()=>{
+ if(paused||document.hidden)return;
+ const brand=$('brandText');
+ brand.classList.add('leave');
+ setTimeout(()=>{
+  const [code,,title]=languages[++index%languages.length];
+  brand.lang=code;brand.dir='auto';
+  brand.textContent=title+' '+(2047).toLocaleString(code,{useGrouping:false});
+  brand.classList.remove('leave');
+ },350);
+},3000);
+function motion(){
+ document.body.classList.toggle('paused',paused);
+ $('pause').textContent=paused?'▶':'Ⅱ';
+ $('pause').setAttribute('aria-label',paused?'Play motion':'Pause motion');
+}
+motion();
+$('pause').onclick=()=>{paused=!paused;motion()};
+function theme(day){
+ document.body.classList.toggle('day',day);
+ $('theme').textContent=day?'🌙':'☀️';
+}
+theme(read('vbMode')==='day');
+$('theme').onclick=()=>{
+ const day=!document.body.classList.contains('day');
+ theme(day);save('vbMode',day?'day':'night');
+};
+$('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{notify('Fullscreen is unavailable in this browser.')}
+};
+$('dismiss').onclick=()=>{$('popup').hidden=true;$('reopen').hidden=false;$('reopen').focus()};
+$('reopen').onclick=()=>{$('popup').hidden=false;$('reopen').hidden=true;$('dismiss').focus()};
+function menu(open){
+ $('navigation').classList.toggle('open',open);
+ $('menu').setAttribute('aria-expanded',open);
+}
+$('menu').onclick=()=>menu(!$('navigation').classList.contains('open'));
+links.forEach(a=>a.onclick=()=>menu(false));
+function highlight(){
+ const active=Array.from(links).reverse().find(a=>$(a.hash.slice(1)).getBoundingClientRect().top<=120)||links[0];
+ links.forEach(a=>a.classList.toggle('active',a===active));
+}
+window.addEventListener('scroll',highlight,{passive:true});
+highlight();
+let seed=2047;
+function random(){return (seed=seed*16807%2147483647)/2147483647}
+function tree(id,x,y,r){
+ for(const [cx,cy,size,cls,color] of [[x,y+8,r,'tree','#081e17'],[x-r*.3,y-r*.25,r*.75,'tree2','#15392a'],[x+r*.35,y-r*.15,r*.6,'tree','#102e23']]){
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  for(const [k,v] of Object.entries({cx,cy,r:size,class:cls,fill:color}))c.setAttribute(k,v);
+  $(id).append(c);
+ }
+}
+for(let i=0;i<160;i++)tree('forest',random()*1600,145+random()*180,14+random()*28);
+for(let i=0;i<16;i++)tree('courtyard',700+random()*200,440+random()*35,12+random()*19);
+for(let i=0;i<115;i++){
+ const x=random()*1600,y=520+random()*390;
+ if((x>540&&x<1060)||(y<650&&x>300&&x<1300))continue;
+ tree('foreground',x,y,24+random()*44);
+}
+const canvas=$('particles'),ctx=canvas.getContext('2d');
+const dots=Array.from({length:70},()=>({x:random(),y:random(),r:random()*1.3+.3,s:random()*.0003+.00008}));
+function draw(){
+ if(!paused&&$('home').getBoundingClientRect().bottom>0){
+  if(canvas.width!==canvas.clientWidth||canvas.height!==canvas.clientHeight){canvas.width=canvas.clientWidth;canvas.height=canvas.clientHeight}
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  dots.forEach((d,i)=>{
+   d.y=(d.y-d.s+1)%1;
+   ctx.beginPath();ctx.arc(d.x*canvas.width,d.y*canvas.height,d.r,0,Math.PI*2);
+   ctx.fillStyle=i%3?'#ffffff55':'#ffb77888';ctx.fill();
+  });
+ }
+ requestAnimationFrame(draw);
+}
+if(ctx)draw();
+
+// Dream Wall. Only the local browser stores visitor data.
+const regions='Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal Pradesh|Jharkhand|Karnataka|Kerala|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|Andaman and Nicobar Islands|Chandigarh|Dadra and Nagar Haveli and Daman and Diu|Delhi|Jammu and Kashmir|Ladakh|Lakshadweep|Puducherry'.split('|');
+const palette={Technology:'#ffad65',Education:'#a4bcff',Environment:'#63d398',Healthcare:'#f69ba9',Others:'#c8acff'};
+regions.forEach(s=>$('state').add(new Option(s,s)));
+Object.keys(palette).forEach(s=>$('category').add(new Option(s,s)));
+const examples=[
+ ['Aarav','Karnataka','Technology','I want every district to have a workshop where young people can build and test inventions for free.'],
+ ['Ananya','Delhi','Education','I dream of a library within walking distance of every child, with books in the languages they speak at home.'],
+ ['Kabir','Bihar','Environment','I want to swim in a clean Ganga and see dolphins from the ghats of Patna.'],
+ ['Meera','Kerala','Healthcare','I hope nobody has to spend a whole day travelling to see a doctor.'],
+ ['Ishaan','Maharashtra','Technology','I want to use public transport anywhere in India with one accessible ticketing system.'],
+ ['Simran','Punjab','Others','I hope farmers can compare prices and sell directly to buyers in every district.']
+].map(([name,state,category,message],i)=>({id:'example'+(i+1),name,state,category,message,example:true}));
+function array(key){
+ try{const a=JSON.parse(read(key,'[]'));return Array.isArray(a)?a:[]}catch{return []}
+}
+let dreams=array('vb2047DreamWall').filter(d=>d&&['id','name','message','state','category'].every(k=>typeof d[k]==='string')&&!d.example);
+const all=()=>dreams.concat(examples);
+const likes=new Set(array('vb2047Likes').filter(id=>all().some(d=>d.id===id)));
+let filter='All',editing=null,selected=null;
+let draft=dreams.length?'':read('vbDream');
+function stats(){
+ $('total').textContent=dreams.length;
+ $('states').textContent=new Set(dreams.map(d=>d.state)).size;
+ $('hearts').textContent=likes.size;
+}
+function reaction(button,d,detail=false){
+ const liked=likes.has(d.id);
+ button.textContent=detail?(liked?'♥ Supported':'♡ Support'):(liked?'♥ 1':'♡ 0');
+ button.setAttribute('aria-pressed',liked);
+ button.setAttribute('aria-label',(liked?'Remove support for ':'Support ')+d.name);
+ button.onclick=()=>{
+  if(likes.has(d.id))likes.delete(d.id);else likes.add(d.id);
+  if(!save('vb2047Likes',JSON.stringify([...likes])))notify('Reactions will last only for this session.');
+  reaction(button,d,detail);
+  if(detail)render();else stats();
+ };
+}
+function render(){
+ const cards=$('cards'),query=$('search').value.trim().toLowerCase();
+ cards.replaceChildren();
+ const list=all().filter(d=>(filter==='All Dreams'||filter===d.category||(filter==='My Dreams'&&!d.example))&&[d.name,d.state,d.category,d.message].join(' ').toLowerCase().includes(query));
+ if(!list.length)cards.append(node('p','desc',query?'No matching dreams.':'Add your first dream here.'));
+ list.forEach((d,i)=>{
+  const wrap=node('div','float'),card=node('article','dream');
+  wrap.style.animationDelay=(-i*.72)+'s';
+  card.style.setProperty('--accent',palette[d.category]||'#ffad65');
+  const top=node('div','row'),bottom=node('div','row');
+  top.append(node('b','',d.category),node('span','',d.example?'Example':'Your dream'));
+  const quote=node('button','quote',d.message);
+  quote.dir='auto';
+  quote.onclick=()=>details(d);
+  const person=node('b','person',d.name),heart=node('button','heart');
+  person.append(node('small','',d.state));
+  reaction(heart,d);
+  bottom.append(person,heart);
+  card.append(top,quote,bottom);
+  wrap.append(card);cards.append(wrap);
+ });
+ const add=node('button','addCard','＋  Add your dream');
+ add.onclick=()=>form();cards.append(add);
+ stats();
+}
+function choose(value){
+ filter=value;
+ document.querySelectorAll('#filters button').forEach(b=>{
+  b.classList.toggle('chosen',b.textContent===filter);
+  b.setAttribute('aria-pressed',b.textContent===filter);
+ });
+ render();
+}
+for(const value of ['All Dreams',...Object.keys(palette),'My Dreams']){
+ const b=node('button','',value);
+ b.onclick=()=>choose(value);
+ $('search').before(b);
+}
+$('search').oninput=render;
+document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function lengthLabel(){
+ $('length').textContent=$('idea').value.length+' / 1000';
+ $('idea').setCustomValidity('');
+}
+$('idea').oninput=lengthLabel;
+function form(d=null){
+ editing=d;
+ $('formTitle').textContent=d?'Edit your dream':$('dreamButton').textContent;
+ $('save').textContent=d?'Save changes':'Add to Dream Wall →';
+ $('name').value=d?.name||'';
+ $('state').value=d?.state||'';
+ $('category').value=d?.category||'Technology';
+ $('idea').value=d?.message||draft;
+ lengthLabel();
+ $('dreamDialog').showModal();
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>form());
+function persist(message){
+ const saved=save('vb2047DreamWall',JSON.stringify(dreams));
+ if(saved){draft='';save('vbDream','')}
+ notify(saved?message:'Storage unavailable. Changes apply to this session only.');
+}
+$('dreamForm').onsubmit=e=>{
+ e.preventDefault();
+ const message=$('idea').value.trim();
+ if(!message){
+  $('idea').setCustomValidity('Please write a dream.');
+  $('idea').reportValidity();return;
+ }
+ if(!$('state').value)return;
+ const d={id:editing?.id||'dream-'+Date.now()+'-'+Math.random().toString(36).slice(2),name:$('name').value.trim()||'Anonymous',state:$('state').value,category:$('category').value,message,created:editing?.created||new Date().toISOString()};
+ if(editing)dreams=dreams.map(old=>old.id===d.id?d:old);
+ else dreams.unshift(d);
+ draft='';
+ persist(editing?'Dream updated.':'Your dream is on the wall.');
+ $('dreamDialog').close();
+ $('search').value='';choose('All Dreams');
+ $('digitalDreamWall').scrollIntoView();
+};
+function details(d){
+ selected=d;
+ $('topic').textContent=d.category;
+ $('detailsText').textContent=d.message;
+ $('author').textContent=d.name+' · '+d.state;
+ $('created').textContent=d.example?'Illustrative example':new Date(d.created).toLocaleDateString('en-IN',{dateStyle:'long'});
+ $('edit').hidden=$('remove').hidden=!!d.example;
+ reaction($('support'),d,true);
+ $('details').showModal();
+}
+$('edit').onclick=()=>{if(!selected.example){$('details').close();form(selected)}};
+$('remove').onclick=()=>{if(!selected.example)$('confirm').showModal()};
+$('cancel').onclick=()=>$('confirm').close();
+$('yes').onclick=()=>{
+ if(!selected||selected.example)return;
+ dreams=dreams.filter(d=>d.id!==selected.id);
+ likes.delete(selected.id);save('vb2047Likes',JSON.stringify([...likes]));
+ persist('Dream removed.');
+ $('confirm').close();$('details').close();render();
+};
+choose('All Dreams');
+// Download the clean page source, never visitor names or messages.
+$('download').onclick=async()=>{
+ let page=original;
+ try{
+  const response=await fetch('namo.png');
+  if(!response.ok)throw Error();
+  const blob=await response.blob();
+  const data=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);
+  });
+  page=page.replaceAll('src="namo.png"','src="'+data+'"');
+ }catch{notify('Keep namo.png next to the downloaded HTML.')}
+ const link=node('a','');
+ link.href=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}));
+ link.download='Viksit-Bharat-2047.html';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+</script>
+</body>
+</html>
